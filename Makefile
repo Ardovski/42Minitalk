@@ -1,0 +1,60 @@
+NAME_CLIENT = client
+NAME_SERVER = server
+NAME_CLIENT_BONUS = client_bonus
+NAME_SERVER_BONUS = server_bonus
+
+CC = cc
+CFLAGS = -Wall -Wextra -Werror
+
+PRINTF_DIR = ft_printf
+PRINTF_LIB = $(PRINTF_DIR)/libftprintf.a
+
+SRC_CLIENT = client.c
+SRC_SERVER = server.c
+SRC_CLIENT_BONUS = client_bonus.c
+SRC_SERVER_BONUS = server_bonus.c
+SRC_UTILS = utils.c
+SRC_UTILS_BONUS = utils_bonus.c
+
+OBJ_CLIENT = $(SRC_CLIENT:.c=.o)
+OBJ_SERVER = $(SRC_SERVER:.c=.o)
+OBJ_CLIENT_BONUS = $(SRC_CLIENT_BONUS:.c=.o)
+OBJ_SERVER_BONUS = $(SRC_SERVER_BONUS:.c=.o)
+OBJ_UTILS = $(SRC_UTILS:.c=.o)
+OBJ_UTILS_BONUS = $(SRC_UTILS_BONUS:.c=.o)
+
+all: $(PRINTF_LIB) $(NAME_CLIENT) $(NAME_SERVER)
+
+bonus: $(PRINTF_LIB) $(NAME_CLIENT_BONUS) $(NAME_SERVER_BONUS)
+
+$(PRINTF_LIB):
+	make -C $(PRINTF_DIR)
+
+$(NAME_CLIENT): $(OBJ_CLIENT) $(PRINTF_LIB) $(OBJ_UTILS)
+	$(CC) $(CFLAGS) $(OBJ_CLIENT) $(OBJ_UTILS) $(PRINTF_LIB) -o $(NAME_CLIENT)
+
+$(NAME_SERVER): $(OBJ_SERVER) $(PRINTF_LIB) $(OBJ_UTILS)
+	$(CC) $(CFLAGS) $(OBJ_SERVER) $(OBJ_UTILS) $(PRINTF_LIB) -o $(NAME_SERVER)
+
+$(NAME_CLIENT_BONUS): $(OBJ_CLIENT_BONUS) $(PRINTF_LIB) $(OBJ_UTILS_BONUS)
+	$(CC) $(CFLAGS) $(OBJ_CLIENT_BONUS) $(OBJ_UTILS_BONUS) $(PRINTF_LIB) -o $(NAME_CLIENT_BONUS)
+
+$(NAME_SERVER_BONUS): $(OBJ_SERVER_BONUS) $(PRINTF_LIB) $(OBJ_UTILS_BONUS)
+	$(CC) $(CFLAGS) $(OBJ_SERVER_BONUS) $(OBJ_UTILS_BONUS) $(PRINTF_LIB) -o $(NAME_SERVER_BONUS)
+
+%.o: %.c
+	$(CC) $(CFLAGS) -c $< -o $@
+
+clean:
+	rm -f $(OBJ_CLIENT) $(OBJ_SERVER) $(OBJ_CLIENT_BONUS) $(OBJ_SERVER_BONUS) $(OBJ_UTILS) $(OBJ_UTILS_BONUS)
+	make -C $(PRINTF_DIR) clean
+
+fclean: clean
+	rm -f $(NAME_CLIENT) $(NAME_SERVER) $(NAME_CLIENT_BONUS) $(NAME_SERVER_BONUS)
+	make -C $(PRINTF_DIR) fclean
+
+re: fclean all
+
+re_bonus: fclean bonus 
+
+.PHONY: all bonus clean fclean re re_bonus
